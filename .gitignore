@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Only portable Claude Code config is tracked here — guard against
+# accidentally committing machine-local state, secrets, or session data.
+# Whitelist approach: ignore everything, then re-include the pieces we sync.
+# Note: re-include both the dir (!agents/) and its contents (!agents/**),
+# otherwise git won't descend into a re-included directory.
+*
+!.gitignore
+!agents/
+!agents/**
+!commands/
+!commands/**
+!rules/
+!rules/**
+!CLAUDE.md
+!statusline-command.sh
+!README.md
+!install.sh
