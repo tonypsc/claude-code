@@ -14,6 +14,8 @@
 !commands/**
 !rules/
 !rules/**
+!skills/
+!skills/**
 !CLAUDE.md
 !statusline-command.sh
 !README.md

@@ -9,9 +9,14 @@ REPO_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 CLAUDE_DIR="$HOME/.claude"
 mkdir -p "$CLAUDE_DIR"
 
-for f in agents commands rules CLAUDE.md statusline-command.sh; do
+for f in agents commands rules skills CLAUDE.md statusline-command.sh; do
   target="$REPO_DIR/$f"
   link="$CLAUDE_DIR/$f"
+  # Not present in the repo -> skip (avoids a dangling symlink)
+  if [ ! -e "$target" ]; then
+    echo "skip  $f (not in repo)"
+    continue
+  fi
   # Already correct symlink -> skip
   if [ -L "$link" ] && [ "$(readlink "$link")" = "$target" ]; then
     echo "ok    $f"

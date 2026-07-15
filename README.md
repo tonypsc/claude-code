@@ -2,7 +2,11 @@
 
 Portable pieces of `~/.claude/`, shared across machines via symlink.
 
-**Synced:** `agents/`, `commands/`, `rules/`, `CLAUDE.md`, `statusline-command.sh`
+**Synced:** `agents/`, `commands/`, `rules/`, `skills/`, `CLAUDE.md`, `statusline-command.sh`
+
+> `skills/` is only synced if the directory exists in this repo. Sync only
+> hand-authored personal skills — plugin-provided skills (e.g. builder-mcp)
+> depend on machine-specific infrastructure and should stay local.
 
 **Deliberately NOT synced** (machine-local state / secrets / work-specific):
 `settings.json`, `plugins/`, `projects/`, `sessions/`, `session-env/`,
